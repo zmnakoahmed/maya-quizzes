@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya's Mixed Number Subtraction Lesson</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; line-height: 1.5; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; margin-top: 28px; }
+  .harry { display: flex; gap: 12px; align-items: center; background: #e8f5e9; border: 2px solid #4caf50; border-radius: 16px; padding: 12px; margin: 16px 0; }
+  .harry svg { flex: 0 0 72px; }
+  .harry p { margin: 0; font-size: 17px; }
+  .speak { font-size: 18px; padding: 8px 14px; border-radius: 20px; border: 2px solid #4caf50; background: #e8f5e9; cursor: pointer; margin: 2px; }
+  .example { background: #fff3cd; border: 2px solid #e6c87a; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 18px; }
+  .step { background: #e3f2fd; border: 2px solid #1976d2; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 18px; }
+  .step b { color: #0d47a1; }
+  .tip { background: #e8f5e9; border: 2px solid #4caf50; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 18px; }
+  .warnbox { background: #fdecea; border: 2px solid #e57373; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 18px; }
+  .sum { font-size: 20px; font-weight: bold; }
+  .q { border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin: 16px 0; }
+  .q h3 { margin: 0 0 10px 0; }
+  .q p.stem { font-size: 20px; font-weight: bold; }
+  .reveal { display: none; margin-top: 10px; padding: 10px; border-radius: 8px; background: #e8f5e9; font-size: 18px; }
+  .revealBtn { display: block; width: 100%; padding: 12px; margin-top: 10px; font-size: 18px; font-weight: bold; background: #4caf50; color: #fff; border: none; border-radius: 10px; cursor: pointer; }
+  .linkbox { background: #e3f2fd; border: 2px solid #1976d2; border-radius: 12px; padding: 16px; margin: 24px 0; font-size: 19px; text-align: center; }
+  .linkbox a { color: #0d47a1; font-weight: bold; }
+  .footer { color: #888; margin-top: 24px; }
+
+  .frac { display: inline-block; vertical-align: middle; text-align: center; font-size: 0.82em; line-height: 1.05; margin: 0 1px; }
+  .frac sup, .frac sub { display: block; }
+  .frac sup { border-bottom: 1.5px solid #222; padding: 0 2px; }
+</style>
+</head>
+<body>
+<h1>Maya's Mixed Number Subtraction Lesson</h1>
+<p>Taking away mixed numbers. When the number you take away is bigger, the answer is a minus number, and you have to borrow first. Read it slowly, try the sums in your head, then try the practice at the end. Harry is your assistant. Tap the speaker to hear each part.</p>
+
+<div class="harry">
+  <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+    <circle cx="36" cy="42" r="19" fill="#F5CBA7"/>
+    <path d="M16 32 Q12 10 36 8 Q60 10 56 32 L50 24 L46 30 L40 22 L36 29 L30 22 L24 30 L20 24 Z" fill="#222222"/>
+    <path d="M33 30 L37 30 L34 35 L38 35 L31 42 L33.5 36 L30 36 Z" fill="#FFD93D"/>
+    <circle cx="28" cy="42" r="7" fill="#ffffff" fill-opacity="0.35" stroke="#222222" stroke-width="2"/>
+    <circle cx="44" cy="42" r="7" fill="#ffffff" fill-opacity="0.35" stroke="#222222" stroke-width="2"/>
+    <line x1="35" y1="42" x2="37" y2="42" stroke="#222222" stroke-width="2"/>
+    <line x1="21" y1="42" x2="17" y2="41" stroke="#222222" stroke-width="2"/>
+    <line x1="51" y1="42" x2="55" y2="41" stroke="#222222" stroke-width="2"/>
+    <circle cx="28" cy="42" r="2" fill="#6D4C41"/>
+    <circle cx="44" cy="42" r="2" fill="#6D4C41"/>
+    <ellipse cx="36" cy="49" rx="2.5" ry="3" fill="#D9A066"/>
+    <path d="M29 54 Q36 59 43 54" stroke="#8D5A2B" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+  <p id="harryMsg"><strong>Harry:</strong> Hi Maya! Harry here. The big secret is this: look at the top numbers first. If the second number is bigger and its top number is smaller, borrow 1 from its whole number. Then subtract.</p>
+</div>
+
+<h2>1. The one big idea</h2>
+<p>When you take away a bigger number, the answer is a minus number. That is normal, it is not a mistake.</p>
+<div class="example"><span class="sum">1 <span class="frac"><sup>3</sup><sub>5</sub></span> - 4 <span class="frac"><sup>2</sup><sub>5</sub></span> = -2 <span class="frac"><sup>4</sup><sub>5</sub></span></span><br>
+  You start with 1 and a bit, and you take away 4 and a bit. You go below zero, so the answer has a minus sign.<br><br>
+  The hard part is not the minus sign. The hard part is the fractions. You cannot take <span class="frac"><sup>7</sup><sub>5</sub></span> away from <span class="frac"><sup>3</sup><sub>5</sub></span>, because 7 is bigger than 3. So you borrow first.</div>
+<p><button type="button" class="speak" data-say="When you take away a bigger number, the answer is a minus number. That is normal. The hard part is the fractions, so you borrow first.">&#128266; Hear the big idea</button></p>
+
+<h2>2. Sakthi's rule, in 3 steps</h2>
+<p>This is the rule Sakthi sent today. It works every time.</p>
+<div class="step"><b>Step 1.</b> Look at the two top numbers. Which one is bigger?<br>
+  <b>Step 2.</b> If the second number is bigger AND its top number is smaller, borrow 1 from its whole number. The whole number goes down by 1, and the top number goes up by the bottom number.<br>
+  <b>Step 3.</b> Now subtract. Whole minus whole, top minus top. Keep the minus sign.</div>
+<div class="example"><b>How borrowing changes a number:</b><br>
+  <span class="sum">5 <span class="frac"><sup>4</sup><sub>9</sub></span> becomes 4 <span class="frac"><sup>13</sup><sub>9</sub></span></span><br>
+  The whole number 5 goes down to 4. The top number 4 goes up by 9, the bottom number, to 13. It is the same size, just written a different way.</div>
+<p><button type="button" class="speak" data-say="Step one, look at the two top numbers. Step two, if the second number is bigger and its top number is smaller, borrow one from its whole number. Step three, now subtract, whole minus whole, top minus top.">&#128266; Hear the rule</button></p>
+
+<h2>3. Why borrowing works</h2>
+<p>1 whole is the same as <span class="frac"><sup>9</sup><sub>9</sub></span>, or <span class="frac"><sup>5</sup><sub>5</sub></span>, or <span class="frac"><sup>7</sup><sub>7</sub></span>. The top and the bottom are the same.</p>
+<div class="example">So when you borrow 1 whole from 5, you are really adding <span class="frac"><sup>9</sup><sub>9</sub></span> to the fraction.<br><br>
+  <span class="sum">5 <span class="frac"><sup>4</sup><sub>9</sub></span> = 4 + 1 + <span class="frac"><sup>4</sup><sub>9</sub></span> = 4 + <span class="frac"><sup>9</sup><sub>9</sub></span> + <span class="frac"><sup>4</sup><sub>9</sub></span> = 4 <span class="frac"><sup>13</sup><sub>9</sub></span></span></div>
+<p><button type="button" class="speak" data-say="One whole is the same as nine ninths, or five fifths, or seven sevenths. So when you borrow one whole, you are really adding that to the fraction.">&#128266; Hear why borrowing works</button></p>
+
+<h2>4. Worked examples</h2>
+<p>Read each one slowly. The borrowing step is in blue, the answer is at the end.</p>
+
+<div class="example"><b>Example 1, Sakthi's example:</b><br>
+  <span class="sum">2 <span class="frac"><sup>5</sup><sub>9</sub></span> - 5 <span class="frac"><sup>4</sup><sub>9</sub></span> = ?</span><br>
+  Tops are 5 and 4. The second number is bigger, and its top, 4, is smaller than 5. So borrow.</div>
+<div class="step"><b>Borrow:</b> 5 <span class="frac"><sup>4</sup><sub>9</sub></span> becomes 4 <span class="frac"><sup>13</sup><sub>9</sub></span>.<br>
+  <b>Subtract:</b> 2 <span class="frac"><sup>5</sup><sub>9</sub></span> - 4 <span class="frac"><sup>13</sup><sub>9</sub></span>. Wholes 2 - 4 = -2. Tops 5 - 13 = -8.<br>
+  <span class="sum">Answer: -2 <span class="frac"><sup>8</sup><sub>9</sub></span></span></div>
+
+<div class="example"><b>Example 2, from your sheet:</b><br>
+  <span class="sum">1 <span class="frac"><sup>3</sup><sub>5</sub></span> - 4 <span class="frac"><sup>2</sup><sub>5</sub></span> = ?</span><br>
+  Tops are 3 and 2. The second number is bigger, and its top, 2, is smaller than 3. So borrow.</div>
+<div class="step"><b>Borrow:</b> 4 <span class="frac"><sup>2</sup><sub>5</sub></span> becomes 3 <span class="frac"><sup>7</sup><sub>5</sub></span>.<br>
+  <b>Subtract:</b> 1 <span class="frac"><sup>3</sup><sub>5</sub></span> - 3 <span class="frac"><sup>7</sup><sub>5</sub></span>. Wholes 1 - 3 = -2. Tops 3 - 7 = -4.<br>
+  <span class="sum">Answer: -2 <span class="frac"><sup>4</sup><sub>5</sub></span></span></div>
+
+<div class="example"><b>Example 3, your question 14:</b><br>
+  <span class="sum">2 <span class="frac"><sup>4</sup><sub>9</sub></span> - 5 <span class="frac"><sup>2</sup><sub>9</sub></span> = ?</span><br>
+  Tops are 4 and 2. The second number is bigger, and its top, 2, is smaller than 4. So borrow.</div>
+<div class="step"><b>Borrow:</b> 5 <span class="frac"><sup>2</sup><sub>9</sub></span> becomes 4 <span class="frac"><sup>11</sup><sub>9</sub></span>.<br>
+  <b>Subtract:</b> 2 <span class="frac"><sup>4</sup><sub>9</sub></span> - 4 <span class="frac"><sup>11</sup><sub>9</sub></span>. Wholes 2 - 4 = -2. Tops 4 - 11 = -7.<br>
+  <span class="sum">Answer: -2 <span class="frac"><sup>7</sup><sub>9</sub></span></span></div>
+
+<div class="example"><b>Example 4, your question 11, the tricky one:</b><br>
+  <span class="sum">1 <span class="frac"><sup>4</sup><sub>7</sub></span> - 5 <span class="frac"><sup>4</sup><sub>7</sub></span> = ?</span><br>
+  The tops are the same, 4 and 4, so no borrowing. The fractions cancel: <span class="frac"><sup>4</sup><sub>7</sub></span> - <span class="frac"><sup>4</sup><sub>7</sub></span> = 0.</div>
+<div class="step"><b>Subtract:</b> Wholes 1 - 5 = -4. Fractions 0.<br>
+  <span class="sum">Answer: -4</span></div>
+
+<div class="example"><b>Example 5, bonus, the one from today:</b><br>
+  <span class="sum">10 - 2 <span class="frac"><sup>5</sup><sub>9</sub></span> = ?</span><br>
+  10 has no fraction, so give it one first: 10 = 9 <span class="frac"><sup>9</sup><sub>9</sub></span>.</div>
+<div class="step"><b>Subtract:</b> 9 <span class="frac"><sup>9</sup><sub>9</sub></span> - 2 <span class="frac"><sup>5</sup><sub>9</sub></span>. Wholes 9 - 2 = 7. Tops 9 - 5 = 4.<br>
+  <span class="sum">Answer: 7 <span class="frac"><sup>4</sup><sub>9</sub></span></span></div>
+
+<h2>5. Your four from today, fixed</h2>
+<p>These are the four Sakthi marked wrong on your G32b sheet. Each one went wrong the same way: you subtracted the wholes and the fractions separately, without borrowing first.</p>
+<div class="warnbox"><b>Question 10:</b> <span class="sum">1 <span class="frac"><sup>3</sup><sub>5</sub></span> - 3 <span class="frac"><sup>1</sup><sub>5</sub></span></span><br>
+  You wrote -3 <span class="frac"><sup>1</sup><sub>5</sub></span>. The answer is <b>-1 <span class="frac"><sup>3</sup><sub>5</sub></span></b>. Borrow first: 3 <span class="frac"><sup>1</sup><sub>5</sub></span> becomes 2 <span class="frac"><sup>6</sup><sub>5</sub></span>, then 1 <span class="frac"><sup>3</sup><sub>5</sub></span> - 2 <span class="frac"><sup>6</sup><sub>5</sub></span> = -1 <span class="frac"><sup>3</sup><sub>5</sub></span>.<br><br>
+  <b>Question 11:</b> <span class="sum">1 <span class="frac"><sup>4</sup><sub>7</sub></span> - 5 <span class="frac"><sup>4</sup><sub>7</sub></span></span><br>
+  You wrote -4 <span class="frac"><sup>2</sup><sub>7</sub></span>. The answer is <b>-4</b>. The fractions are the same, so they cancel.<br><br>
+  <b>Question 12:</b> <span class="sum">1 <span class="frac"><sup>5</sup><sub>7</sub></span> - 5 <span class="frac"><sup>2</sup><sub>7</sub></span></span><br>
+  You wrote -3 <span class="frac"><sup>2</sup><sub>7</sub></span>. The answer is <b>-3 <span class="frac"><sup>4</sup><sub>7</sub></span></b>. Borrow first: 5 <span class="frac"><sup>2</sup><sub>7</sub></span> becomes 4 <span class="frac"><sup>9</sup><sub>7</sub></span>, then 1 <span class="frac"><sup>5</sup><sub>7</sub></span> - 4 <span class="frac"><sup>9</sup><sub>7</sub></span> = -3 <span class="frac"><sup>4</sup><sub>7</sub></span>.<br><br>
+  <b>Question 14:</b> <span class="sum">2 <span class="frac"><sup>4</sup><sub>9</sub></span> - 5 <span class="frac"><sup>2</sup><sub>9</sub></span></span><br>
+  You wrote -5 <span class="frac"><sup>2</sup><sub>9</sub></span>. The answer is <b>-2 <span class="frac"><sup>7</sup><sub>9</sub></span></b>. Borrow first: 5 <span class="frac"><sup>2</sup><sub>9</sub></span> becomes 4 <span class="frac"><sup>11</sup><sub>9</sub></span>, then 2 <span class="frac"><sup>4</sup><sub>9</sub></span> - 4 <span class="frac"><sup>11</sup><sub>9</sub></span> = -2 <span class="frac"><sup>7</sup><sub>9</sub></span>.</div>
+
+<h2>6. Practice: tap to reveal</h2>
+<p>Try each one on paper first, then tap to see if you were right. Remember the rule: look at the top numbers first, borrow if you need to, then subtract.</p>
+
+<div class="q">
+  <h3>Practice 1</h3>
+  <p class="stem">1 <span class="frac"><sup>2</sup><sub>5</sub></span> - 3 <span class="frac"><sup>4</sup><sub>5</sub></span> = ?</p>
+  <button type="button" class="revealBtn" data-target="a1">Tap to see the answer</button>
+  <div class="reveal" id="a1"><strong>-2 <span class="frac"><sup>2</sup><sub>5</sub></span>.</strong> Borrow first: 3 <span class="frac"><sup>4</sup><sub>5</sub></span> becomes 2 <span class="frac"><sup>9</sup><sub>5</sub></span>. Then 1 <span class="frac"><sup>2</sup><sub>5</sub></span> - 2 <span class="frac"><sup>9</sup><sub>5</sub></span>: wholes 1 - 2 = -1, tops 2 - 9 = -7, so -1 <span class="frac"><sup>7</sup><sub>5</sub></span> = -2 <span class="frac"><sup>2</sup><sub>5</sub></span>.</div>
+</div>
+
+<div class="q">
+  <h3>Practice 2</h3>
+  <p class="stem">2 <span class="frac"><sup>3</sup><sub>7</sub></span> - 4 <span class="frac"><sup>6</sup><sub>7</sub></span> = ?</p>
+  <button type="button" class="revealBtn" data-target="a2">Tap to see the answer</button>
+  <div class="reveal" id="a2"><strong>-2 <span class="frac"><sup>3</sup><sub>7</sub></span>.</strong> Borrow first: 4 <span class="frac"><sup>6</sup><sub>7</sub></span> becomes 3 <span class="frac"><sup>13</sup><sub>7</sub></span>. Then 2 <span class="frac"><sup>3</sup><sub>7</sub></span> - 3 <span class="frac"><sup>13</sup><sub>7</sub></span>: wholes 2 - 3 = -1, tops 3 - 13 = -10, so -1 <span class="frac"><sup>10</sup><sub>7</sub></span> = -2 <span class="frac"><sup>3</sup><sub>7</sub></span>.</div>
+</div>
+
+<div class="q">
+  <h3>Practice 3</h3>
+  <p class="stem">1 <span class="frac"><sup>1</sup><sub>9</sub></span> - 2 <span class="frac"><sup>8</sup><sub>9</sub></span> = ?</p>
+  <button type="button" class="revealBtn" data-target="a3">Tap to see the answer</button>
+  <div class="reveal" id="a3"><strong>-1 <span class="frac"><sup>7</sup><sub>9</sub></span>.</strong> Borrow first: 2 <span class="frac"><sup>8</sup><sub>9</sub></span> becomes 1 <span class="frac"><sup>17</sup><sub>9</sub></span>. Then 1 <span class="frac"><sup>1</sup><sub>9</sub></span> - 1 <span class="frac"><sup>17</sup><sub>9</sub></span>: wholes 1 - 1 = 0, tops 1 - 17 = -16, so -1 <span class="frac"><sup>7</sup><sub>9</sub></span>.</div>
+</div>
+
+<div class="q">
+  <h3>Practice 4</h3>
+  <p class="stem">3 <span class="frac"><sup>2</sup><sub>5</sub></span> - 5 <span class="frac"><sup>1</sup><sub>5</sub></span> = ?</p>
+  <button type="button" class="revealBtn" data-target="a4">Tap to see the answer</button>
+  <div class="reveal" id="a4"><strong>-1 <span class="frac"><sup>4</sup><sub>5</sub></span>.</strong> Borrow first: 5 <span class="frac"><sup>1</sup><sub>5</sub></span> becomes 4 <span class="frac"><sup>6</sup><sub>5</sub></span>. Then 3 <span class="frac"><sup>2</sup><sub>5</sub></span> - 4 <span class="frac"><sup>6</sup><sub>5</sub></span>: wholes 3 - 4 = -1, tops 2 - 6 = -4, so -1 <span class="frac"><sup>4</sup><sub>5</sub></span>.</div>
+</div>
+
+<div class="q">
+  <h3>Practice 5</h3>
+  <p class="stem">2 <span class="frac"><sup>6</sup><sub>7</sub></span> - 6 <span class="frac"><sup>3</sup><sub>7</sub></span> = ?</p>
+  <button type="button" class="revealBtn" data-target="a5">Tap to see the answer</button>
+  <div class="reveal" id="a5"><strong>-3 <span class="frac"><sup>4</sup><sub>7</sub></span>.</strong> Borrow first: 6 <span class="frac"><sup>3</sup><sub>7</sub></span> becomes 5 <span class="frac"><sup>10</sup><sub>7</sub></span>. Then 2 <span class="frac"><sup>6</sup><sub>7</sub></span> - 5 <span class="frac"><sup>10</sup><sub>7</sub></span>: wholes 2 - 5 = -3, tops 6 - 10 = -4, so -3 <span class="frac"><sup>4</sup><sub>7</sub></span>.</div>
+</div>
+
+<div class="q">
+  <h3>Practice 6</h3>
+  <p class="stem">4 - 2 <span class="frac"><sup>3</sup><sub>7</sub></span> = ?</p>
+  <button type="button" class="revealBtn" data-target="a6">Tap to see the answer</button>
+  <div class="reveal" id="a6"><strong>1 <span class="frac"><sup>4</sup><sub>7</sub></span>.</strong> Give 4 a fraction first: 4 = 3 <span class="frac"><sup>7</sup><sub>7</sub></span>. Then 3 <span class="frac"><sup>7</sup><sub>7</sub></span> - 2 <span class="frac"><sup>3</sup><sub>7</sub></span>: wholes 3 - 2 = 1, tops 7 - 3 = 4, so 1 <span class="frac"><sup>4</sup><sub>7</sub></span>.</div>
+</div>
+
+<div class="q">
+  <h3>Practice 7</h3>
+  <p class="stem">1 <span class="frac"><sup>4</sup><sub>9</sub></span> - 3 <span class="frac"><sup>5</sup><sub>9</sub></span> = ?</p>
+  <button type="button" class="revealBtn" data-target="a7">Tap to see the answer</button>
+  <div class="reveal" id="a7"><strong>-2 <span class="frac"><sup>1</sup><sub>9</sub></span>.</strong> Borrow first: 3 <span class="frac"><sup>5</sup><sub>9</sub></span> becomes 2 <span class="frac"><sup>14</sup><sub>9</sub></span>. Then 1 <span class="frac"><sup>4</sup><sub>9</sub></span> - 2 <span class="frac"><sup>14</sup><sub>9</sub></span>: wholes 1 - 2 = -1, tops 4 - 14 = -10, so -1 <span class="frac"><sup>10</sup><sub>9</sub></span> = -2 <span class="frac"><sup>1</sup><sub>9</sub></span>.</div>
+</div>
+
+<div class="q">
+  <h3>Practice 8</h3>
+  <p class="stem">2 <span class="frac"><sup>1</sup><sub>5</sub></span> - 4 <span class="frac"><sup>3</sup><sub>5</sub></span> = ?</p>
+  <button type="button" class="revealBtn" data-target="a8">Tap to see the answer</button>
+  <div class="reveal" id="a8"><strong>-2 <span class="frac"><sup>2</sup><sub>5</sub></span>.</strong> Borrow first: 4 <span class="frac"><sup>3</sup><sub>5</sub></span> becomes 3 <span class="frac"><sup>8</sup><sub>5</sub></span>. Then 2 <span class="frac"><sup>1</sup><sub>5</sub></span> - 3 <span class="frac"><sup>8</sup><sub>5</sub></span>: wholes 2 - 3 = -1, tops 1 - 8 = -7, so -1 <span class="frac"><sup>7</sup><sub>5</sub></span> = -2 <span class="frac"><sup>2</sup><sub>5</sub></span>.</div>
+</div>
+
+<div class="tip"><b>The quiz comes later this week.</b> Try the practice above first, then you will be ready. Daddy will send you the quiz link when it is time.</div>
+
+<p class="footer">Made for Maya</p>
+
+<script>
+function speak(text) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB"; u.rate = 0.8;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+document.querySelectorAll(".speak").forEach(function (b) {
+  b.addEventListener("click", function () { speak(b.getAttribute("data-say")); });
+});
+document.querySelectorAll(".revealBtn").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var el = document.getElementById(b.getAttribute("data-target"));
+    if (el) { el.style.display = "block"; b.style.display = "none"; }
+  });
+});
+</script>
+</body>
+</html>
