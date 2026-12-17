@@ -1,0 +1,83 @@
+{
+  "quiz": "book-quiz-2",
+  "date": "2026-12-17T08:53:57.024Z",
+  "score": null,
+  "time": "Finished in 0 min 41 s",
+  "answers": [
+    {
+      "q": 1,
+      "sum": "Why is your blood red? Explain what makes it red, and why that red stuff matters for your body.",
+      "said": "Test answer one."
+    },
+    {
+      "q": 2,
+      "sum": "Why does your heart beat faster when you run? Explain what your body needs more of, and how a faster heartbeat helps.",
+      "said": "Test answer two."
+    },
+    {
+      "q": 3,
+      "sum": "What does your heart do all day and all night, and why would you be in big trouble if it stopped for even one minute?",
+      "said": "Test answer three."
+    },
+    {
+      "q": 4,
+      "sum": "Compare an artery and a vein. How are they different, and why does each one need to be built that way?",
+      "said": "Test answer four."
+    },
+    {
+      "q": 5,
+      "sum": "Why are your bones hollow inside instead of solid all the way through? Explain how a hollow bone can still be strong.",
+      "said": "Test answer five."
+    },
+    {
+      "q": 6,
+      "sum": "What does the soft marrow inside your bones do, and why would you be in trouble without it?",
+      "said": "Test answer six."
+    },
+    {
+      "q": 7,
+      "sum": "How does a broken bone heal? Describe what happens inside your body after a bone breaks, step by step.",
+      "said": "Test answer seven."
+    },
+    {
+      "q": 8,
+      "sum": "Muscles can only pull, they cannot push. Explain how your arm bends and straightens using two muscles that work as a pair.",
+      "said": "Test answer eight."
+    },
+    {
+      "q": 9,
+      "sum": "Follow a bite of food after you swallow it. Where does it go, and what happens to it inside your stomach?",
+      "said": "Test answer nine."
+    },
+    {
+      "q": 10,
+      "sum": "Why do we need to eat food at all? Explain what your body does with the food once it has been digested.",
+      "said": "Test answer ten."
+    },
+    {
+      "q": 11,
+      "sum": "Compare your small intestine and your large intestine. What job does each one do, and why do you need both?",
+      "said": "Test answer eleven."
+    },
+    {
+      "q": 12,
+      "sum": "How does a message get from your toe to your brain when you stub your toe? Explain the journey, and why it has to be so fast.",
+      "said": "Test answer twelve."
+    },
+    {
+      "q": 13,
+      "sum": "The book says tiny animals live on your eyelashes. Why do they live there, and why do they not hurt you?",
+      "said": "Test answer thirteen."
+    },
+    {
+      "q": 14,
+      "sum": "What is a scab, and what is a boil? Explain how each one forms, and what your body is doing in each case.",
+      "said": "Test answer fourteen."
+    },
+    {
+      "q": 15,
+      "sum": "The book says dead people seem to need a haircut. Explain why their hair looks longer after they die, even though it has stopped growing.",
+      "said": "Test answer fifteen."
+    }
+  ]
+}
