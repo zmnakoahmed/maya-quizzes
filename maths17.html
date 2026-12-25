@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya's Maths Quiz 17 - Positive and Negative Mixed Numbers</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; line-height: 1.5; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; margin-top: 28px; }
+  .intro { background: #fff3cd; border: 1px solid #e6c87a; border-radius: 10px; padding: 12px; }
+  .harry { display: flex; gap: 12px; align-items: center; background: #e8f5e9; border: 2px solid #4caf50; border-radius: 16px; padding: 12px; margin: 16px 0; }
+  .harry svg { flex: 0 0 72px; }
+  .harry p { margin: 0; font-size: 17px; }
+  #progressWrap { position: sticky; top: 0; background: #fff; padding: 10px 0; z-index: 10; }
+  #progressBar { height: 14px; background: #eee; border-radius: 7px; overflow: hidden; }
+  #progressFill { height: 100%; width: 0%; background: #4caf50; }
+  #progressText { font-weight: bold; margin-top: 4px; }
+  #timerWrap { display: none; margin-top: 8px; }
+  #timerText { font-weight: bold; font-size: 20px; }
+  #timerBar { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; margin-top: 4px; }
+  #timerFill { height: 100%; width: 100%; background: #ff9800; }
+  .q { border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin: 16px 0; }
+  .q h3 { margin: 0 0 10px 0; }
+  .q p.stem { font-size: 22px; font-weight: bold; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 12px; font-size: 19px; border: 2px solid #4caf50; border-radius: 8px; }
+  .explain { display: none; margin-top: 10px; padding: 10px; border-radius: 8px; background: #e8f5e9; }
+  .explain.wrong { background: #fdecea; }
+  #submitBtn { display: block; width: 100%; padding: 16px; font-size: 20px; font-weight: bold; background: #4caf50; color: #fff; border: none; border-radius: 10px; cursor: pointer; margin: 20px 0; }
+  #submitBtn:disabled { background: #aaa; }
+  #warn { display: none; background: #fff3cd; border: 1px solid #e6c87a; border-radius: 8px; padding: 12px; margin: 12px 0; font-weight: bold; }
+  #result { display: none; margin: 20px 0; }
+  #score { font-size: 26px; font-weight: bold; }
+  #resultImg { display: none; max-width: 100%; border-radius: 12px; border: 1px solid #ddd; margin-top: 12px; }
+  #shareBox { margin-top: 16px; border: 1px solid #ddd; border-radius: 10px; padding: 12px; background: #f9f9f9; }
+  #shareBtn { display: block; width: 100%; padding: 14px; margin: 10px 0; font-size: 18px; font-weight: bold; background: #4caf50; color: #fff; border: none; border-radius: 10px; cursor: pointer; }
+  #downloadLink { display: none; text-align: center; padding: 12px; font-size: 16px; font-weight: bold; color: #2196f3; }
+  #shareNote { color: #888; font-size: 14px; }
+  .footer { color: #888; margin-top: 24px; }
+  #matchGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+  .card { background: #fff; border: 2px solid #4caf50; border-radius: 12px; padding: 14px 4px; text-align: center; font-size: 17px; font-weight: bold; cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+  .card.picked { background: #bbdefb; border-color: #1976d2; }
+  .card.matched { background: #c8e6c9; border-color: #2e7d32; color: #2e7d32; }
+  #matchDone { display: none; background: #e8f5e9; border: 2px solid #4caf50; border-radius: 10px; padding: 12px; text-align: center; font-weight: bold; margin: 12px 0; }
+  #startBox { background: #fff3cd; border: 2px solid #e6c87a; border-radius: 12px; padding: 16px; text-align: center; font-size: 18px; margin: 16px 0; }
+  #startBtn { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 20px; font-weight: bold; background: #ff9800; color: #fff; border: none; border-radius: 10px; cursor: pointer; }
+  #quizForm { display: none; }
+  .step { background: #e3f2fd; border: 2px solid #1976d2; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 18px; }
+  .step b { color: #0d47a1; }
+  .example { background: #fff3cd; border: 2px solid #e6c87a; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 18px; }
+  .tip { background: #e8f5e9; border: 2px solid #4caf50; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 18px; }
+  .visual { background: #fff; border: 2px solid #1976d2; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 18px; }
+  .strip { display: flex; gap: 3px; margin: 8px 0; }
+  .box { width: 26px; height: 26px; border: 2px solid #1976d2; border-radius: 4px; box-sizing: border-box; }
+  .box.on { background: #4caf50; border-color: #2e7d32; }
+  .grid100 { display: grid; grid-template-columns: repeat(10, 18px); gap: 2px; margin: 8px 0; }
+  .cell { width: 18px; height: 18px; border: 1px solid #90caf9; border-radius: 2px; box-sizing: border-box; }
+  .cell.on { background: #4caf50; border-color: #2e7d32; }
+  .bar { height: 26px; border-radius: 6px; margin: 6px 0; }
+  .bigans { font-size: 34px; font-weight: bold; color: #2e7d32; text-align: center; margin: 8px 0; }
+  .speak { font-size: 18px; padding: 8px 14px; border-radius: 20px; border: 2px solid #4caf50; background: #e8f5e9; cursor: pointer; margin: 2px; }
+  .worklabel { font-size: 15px; color: #555; margin-top: 10px; }
+  .workpad { display: block; width: 100%; height: 220px; background: #fff; border: 2px solid #90caf9; border-radius: 8px; margin-top: 6px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+  .rubout { font-size: 15px; padding: 6px 12px; border-radius: 16px; border: 2px solid #90caf9; background: #e3f2fd; cursor: pointer; }
+  .rubout:disabled { background: #eee; color: #aaa; border-color: #ddd; }
+  .padtools { display: flex; gap: 8px; margin-top: 6px; }
+  .padtool { font-size: 15px; padding: 6px 12px; border-radius: 16px; border: 2px solid #90caf9; background: #fff; cursor: pointer; }
+  .padtool.on { background: #4caf50; color: #fff; border-color: #4caf50; }
+  .padtool:disabled { background: #eee; color: #aaa; border-color: #ddd; }
+  #shareWorkingBtn { display: block; width: 100%; padding: 14px; margin: 10px 0; font-size: 18px; font-weight: bold; background: #1976d2; color: #fff; border: none; border-radius: 10px; cursor: pointer; }
+  #shareAnswersBtn { display: block; width: 100%; padding: 14px; margin: 10px 0; font-size: 18px; font-weight: bold; background: #1976d2; color: #fff; border: none; border-radius: 10px; cursor: pointer; }
+  #shareWorkNote { color: #888; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Maya's Maths Quiz 17</h1>
+<p>Positive and negative mixed numbers, the same kind of sums as your Kumon sheets, with new numbers. Questions 1 to 8 are adding and subtracting positive and negative mixed numbers. Questions 9 to 12 have brackets, so do the bracket first. Type your answer like -2 11/12. You have 15 minutes.</p>
+
+<div class="harry">
+  <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+    <circle cx="36" cy="42" r="19" fill="#F5CBA7"/>
+    <path d="M16 32 Q12 10 36 8 Q60 10 56 32 L50 24 L46 30 L40 22 L36 29 L30 22 L24 30 L20 24 Z" fill="#222222"/>
+    <path d="M33 30 L37 30 L34 35 L38 35 L31 42 L33.5 36 L30 36 Z" fill="#FFD93D"/>
+    <circle cx="28" cy="42" r="7" fill="#ffffff" fill-opacity="0.35" stroke="#222222" stroke-width="2"/>
+    <circle cx="44" cy="42" r="7" fill="#ffffff" fill-opacity="0.35" stroke="#222222" stroke-width="2"/>
+    <line x1="35" y1="42" x2="37" y2="42" stroke="#222222" stroke-width="2"/>
+    <line x1="21" y1="42" x2="17" y2="41" stroke="#222222" stroke-width="2"/>
+    <line x1="51" y1="42" x2="55" y2="41" stroke="#222222" stroke-width="2"/>
+    <circle cx="28" cy="42" r="2" fill="#6D4C41"/>
+    <circle cx="44" cy="42" r="2" fill="#6D4C41"/>
+    <ellipse cx="36" cy="49" rx="2.5" ry="3" fill="#D9A066"/>
+    <path d="M29 54 Q36 59 43 54" stroke="#8D5A2B" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+  <p id="harryMsg"><strong>Harry:</strong> Hi Maya! Harry here. This quiz is positive and negative mixed numbers, just like your Kumon sheets. Remember Sakthi's method: make the denominators the same. If the numerator of the bigger number is smaller than the numerator of the smaller number, change the bigger fraction first by borrowing one from the whole number. Then subtract the wholes and the numerators, and keep the sign. Brackets first, and taking away a negative bracket flips to plus. Type your answer like -2 11/12. Write your working for EVERY question. You have 15 minutes. You can do it!</p>
+</div>
+
+<h2>Learn how to do it first</h2>
+<p>Take your time with this part. Read it slowly. There is no timer here.</p>
+
+<div style="background:#e8f5e9;border:2px solid #4CAF50;border-radius:12px;padding:12px;margin:10px 0;font-size:18px;"><b>New words first.</b><br>
+  <b>Numerator:</b> the top number of a fraction. It says how many pieces you have.<br>
+  <button type="button" class="speak" data-say="Numerator. The top number of a fraction. It says how many pieces you have.">&#128266; Hear it: numerator</button><br>
+  <b>Denominator:</b> the bottom number of a fraction. It says how many equal pieces the whole is cut into.<br>
+  <button type="button" class="speak" data-say="Denominator. The bottom number of a fraction. It says how many equal pieces the whole is cut into.">&#128266; Hear it: denominator</button><br>
+  <b>Borrow:</b> take one whole and turn it into fraction pieces, so the numerator gets bigger.<br>
+  <button type="button" class="speak" data-say="Borrow. Take one whole and turn it into fraction pieces, so the numerator gets bigger.">&#128266; Hear it: borrow</button><br>
+  <b>Bracket:</b> the part inside ( ) that you must work out first.<br>
+  <button type="button" class="speak" data-say="Bracket. The part inside the brackets that you must work out first.">&#128266; Hear it: bracket</button></div>
+
+<div style="background:#e3f2fd;border:2px solid #2196F3;border-radius:12px;padding:12px;margin:10px 0;font-size:18px;"><b>Box 1: Sakthi's method.</b><br>
+  First make the denominators the same.<br>
+  If the numerator of the bigger number is smaller than the numerator of the smaller number, change the bigger fraction first to make the numerator bigger by borrowing one from the whole number. The whole goes down by 1, and the numerator goes up by the denominator.<br>
+  Then subtract the wholes and the numerators, and keep the sign.</div>
+
+<div style="background:#fff3e0;border:2px solid #FF9800;border-radius:12px;padding:12px;margin:10px 0;font-size:18px;"><b>Box 2: Worked example with borrowing.</b><br>
+  -3 1/6 + 1 1/4<br>
+  Make the denominators the same, twelfths: -3 2/12 + 1 3/12.<br>
+  The bigger number is 3 2/12. Its numerator 2 is smaller than 3, so change the bigger fraction first, borrow one from the whole number: 3 2/12 becomes 2 14/12.<br>
+  Now the sum is -2 14/12 + 1 3/12.<br>
+  Wholes: -2 + 1 = -1. Numerators: -14 + 3 = -11.<br>
+  Answer: <b>-1 11/12</b>.</div>
+
+<div style="background:#f3e5f5;border:2px solid #9C27B0;border-radius:12px;padding:12px;margin:10px 0;font-size:18px;"><b>Box 3: Brackets first.</b><br>
+  Always work out the bracket first, before anything else.<br>
+  And remember: taking away a negative bracket flips to plus. Minus a minus becomes plus.</div>
+
+<div style="background:#e0f2f1;border:2px solid #00897b;border-radius:12px;padding:12px;margin:10px 0;font-size:18px;"><b>Box 4: Worked example with a bracket.</b><br>
+  1/8 - (1/4 - 1/2)<br>
+  Bracket first: 1/4 - 1/2 = 2/8 - 4/8 = -2/8, which is -1/4.<br>
+  Taking away a negative bracket flips to plus: 1/8 + 1/4 = 1/8 + 2/8 = <b>3/8</b>.</div>
+
+<p><button type="button" class="speak" data-say="Sakthi's method. Make the denominators the same. If the numerator of the bigger number is smaller than the numerator of the smaller number, change the bigger fraction first by borrowing one from the whole number. Then subtract the wholes and the numerators, and keep the sign. Brackets first, and taking away a negative bracket flips to plus.">&#128266; Hear the rules</button></p>
+
+<div class="tip"><b>Show your working!</b><br>
+  Under each question there is a white box. Write your working in it with your pen or your finger, just like on paper. Harry and Daddy want to see how you did each sum, so we can help with the exact step that went wrong.</div>
+
+<div class="tip"><b>Type your answer like -2 11/12.</b><br>
+  Whole number, space, fraction. You can also type just a fraction like 1/3, or just a whole number like -3. Check the sign before you move on: should the answer be positive or negative?</div>
+
+<h2>Warm-up: match the pairs</h2>
+<p>Tap a number, then tap the same number written after borrowing. Match all four pairs! This part has no timer.</p>
+<div id="matchGrid"></div>
+<div id="matchDone">Brilliant! You matched them all! Now for the quiz.</div>
+
+<div id="startBox">
+  <strong>Ready?</strong><br>
+  You have <strong>15 minutes</strong> for all 12 questions. Take your time, write your working in the boxes, and remember Sakthi's method: change the bigger fraction first!
+  <button type="button" id="startBtn">Start the quiz!</button>
+</div>
+
+<div id="progressWrap">
+  <div id="progressBar"><div id="progressFill"></div></div>
+  <div id="progressText">Answered 0 of 12</div>
+  <div id="timerWrap">
+    <div id="timerText">&#9201; 15:00 left</div>
+    <div id="timerBar"><div id="timerFill"></div></div>
+  </div>
+</div>
+
+<form id="quizForm">
+  <div class="q typeq" data-q="1">
+    <h3>Question 1 - Positive and negative mixed numbers</h3>
+    <p class="stem">−4 1/6 + 1 1/4 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q1" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad1" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad1" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad1" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad1">Clear all</button>
+    </div>
+    <div class="explain" id="ex1"><strong>-2 11/12.</strong> Twelfths: -4 2/12 + 1 3/12. The bigger number is 4 2/12 and its numerator 2 is smaller than 3, so change the bigger fraction first, borrow one from the whole number: 4 2/12 becomes 3 14/12. Now -3 14/12 + 1 3/12. Wholes: -3 + 1 = -2. Numerators: -14 + 3 = -11. Answer -2 11/12.</div>
+  </div>
+  <div class="q typeq" data-q="2">
+    <h3>Question 2 - Positive and negative mixed numbers</h3>
+    <p class="stem">3 5/9 − 6 5/12 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q2" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad2" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad2" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad2" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad2">Clear all</button>
+    </div>
+    <div class="explain" id="ex2"><strong>-2 31/36.</strong> Thirty-sixths: 3 20/36 - 6 15/36. The bigger number is 6 15/36 and its numerator 15 is smaller than 20, so change the bigger fraction first, borrow one: 6 15/36 becomes 5 51/36. Now 3 20/36 - 5 51/36. Wholes: 3 - 5 = -2. Numerators: 20 - 51 = -31. Answer -2 31/36.</div>
+  </div>
+  <div class="q typeq" data-q="3">
+    <h3>Question 3 - Positive and negative mixed numbers</h3>
+    <p class="stem">−7 1/2 + 3 5/6 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad3" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad3" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad3" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad3">Clear all</button>
+    </div>
+    <div class="explain" id="ex3"><strong>-3 2/3.</strong> Sixths: -7 3/6 + 3 5/6. The bigger number is 7 3/6 and its numerator 3 is smaller than 5, so borrow one: 7 3/6 becomes 6 9/6. Now -6 9/6 + 3 5/6. Wholes: -6 + 3 = -3. Numerators: -9 + 5 = -4. That is -3 4/6, which simplifies to -3 2/3.</div>
+  </div>
+  <div class="q typeq" data-q="4">
+    <h3>Question 4 - Positive and negative mixed numbers</h3>
+    <p class="stem">−2 5/12 − 3 7/8 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q4" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad4" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad4" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad4" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad4">Clear all</button>
+    </div>
+    <div class="explain" id="ex4"><strong>-6 7/24.</strong> Twenty-fourths: -2 10/24 - 3 21/24. Both numbers are negative, so they add together. Wholes: -2 - 3 = -5. Numerators: -10 - 21 = -31. That is -5 31/24. Carry one whole: -6 7/24.</div>
+  </div>
+  <div class="q typeq" data-q="5">
+    <h3>Question 5 - Positive and negative mixed numbers</h3>
+    <p class="stem">5 1/3 − 2 3/4 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q5" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad5" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad5" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad5" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad5">Clear all</button>
+    </div>
+    <div class="explain" id="ex5"><strong>2 7/12.</strong> Twelfths: 5 4/12 - 2 9/12. The bigger number is 5 4/12 and its numerator 4 is smaller than 9, so borrow one: 5 4/12 becomes 4 16/12. Now 4 16/12 - 2 9/12. Wholes: 4 - 2 = 2. Numerators: 16 - 9 = 7. Answer 2 7/12.</div>
+  </div>
+  <div class="q typeq" data-q="6">
+    <h3>Question 6 - Positive and negative mixed numbers</h3>
+    <p class="stem">−6 2/5 + 2 1/3 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q6" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad6" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad6" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad6" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad6">Clear all</button>
+    </div>
+    <div class="explain" id="ex6"><strong>-4 1/15.</strong> Fifteenths: -6 6/15 + 2 5/15. The bigger number is 6 6/15 and its numerator 6 is not smaller than 5, so no borrowing this time. Wholes: -6 + 2 = -4. Numerators: -6 + 5 = -1. Answer -4 1/15.</div>
+  </div>
+  <div class="q typeq" data-q="7">
+    <h3>Question 7 - Positive and negative mixed numbers</h3>
+    <p class="stem">1 7/8 − 4 1/6 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q7" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad7" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad7" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad7" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad7">Clear all</button>
+    </div>
+    <div class="explain" id="ex7"><strong>-2 7/24.</strong> Twenty-fourths: 1 21/24 - 4 4/24. The bigger number is 4 4/24 and its numerator 4 is smaller than 21, so borrow one: 4 4/24 becomes 3 28/24. Now 1 21/24 - 3 28/24. Wholes: 1 - 3 = -2. Numerators: 21 - 28 = -7. Answer -2 7/24.</div>
+  </div>
+  <div class="q typeq" data-q="8">
+    <h3>Question 8 - Positive and negative mixed numbers</h3>
+    <p class="stem">−3 3/4 + 5 1/6 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q8" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad8" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad8" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad8" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad8">Clear all</button>
+    </div>
+    <div class="explain" id="ex8"><strong>1 5/12.</strong> Twelfths: -3 9/12 + 5 2/12. The bigger number is 5 2/12 and its numerator 2 is smaller than 9, so borrow one: 5 2/12 becomes 4 14/12. Now -3 9/12 + 4 14/12. Wholes: -3 + 4 = 1. Numerators: -9 + 14 = 5. Answer 1 5/12.</div>
+  </div>
+  <div class="q typeq" data-q="9">
+    <h3>Question 9 - Brackets</h3>
+    <p class="stem">1/6 − (1/3 − 1/2) = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q9" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad9" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad9" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad9" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad9">Clear all</button>
+    </div>
+    <div class="explain" id="ex9"><strong>1/3.</strong> Bracket first: 1/3 - 1/2 = 2/6 - 3/6 = -1/6. Taking away a negative bracket flips to plus: 1/6 + 1/6 = 2/6, which simplifies to 1/3.</div>
+  </div>
+  <div class="q typeq" data-q="10">
+    <h3>Question 10 - Brackets</h3>
+    <p class="stem">(2/3 − 1 1/4) + 1/2 = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q10" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad10" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad10" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad10" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad10">Clear all</button>
+    </div>
+    <div class="explain" id="ex10"><strong>-1/12.</strong> Bracket first, twelfths: 8/12 - 1 3/12. The bigger number is 1 3/12 and its numerator 3 is smaller than 8, so borrow one: 1 3/12 becomes 0 15/12. Bracket: 8/12 - 15/12 = -7/12. Then -7/12 + 1/2 = -7/12 + 6/12 = -1/12.</div>
+  </div>
+  <div class="q typeq" data-q="11">
+    <h3>Question 11 - Brackets</h3>
+    <p class="stem">−1 1/4 − (1/2 − 2) = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q11" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad11" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad11" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad11" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad11">Clear all</button>
+    </div>
+    <div class="explain" id="ex11"><strong>1/4.</strong> Bracket first: 1/2 - 2 = -1 1/2. Taking away a negative bracket flips to plus: -1 1/4 + 1 1/2. Quarters: -1 1/4 + 1 2/4. Wholes: 0. Numerators: -1 + 2 = 1. Answer 1/4.</div>
+  </div>
+  <div class="q typeq" data-q="12">
+    <h3>Question 12 - Brackets</h3>
+    <p class="stem">(1 1/6 − 3 1/3) − (2 1/4 − 1) = ?</p>
+    <p style="font-size:15px;color:#555;margin:0 0 8px 0;">Type your answer like -2 11/12. Check the sign: positive or negative?</p>
+    <input type="text" name="q12" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Type your answer like -2 11/12">
+    <div class="worklabel">Show your working here. Write with your pen or your finger.</div>
+    <canvas class="workpad" id="pad12" width="1000" height="300"></canvas>
+    <div class="padtools">
+      <button type="button" class="padtool pen on" data-pad="pad12" data-tool="pen">Pen</button>
+      <button type="button" class="padtool rubber" data-pad="pad12" data-tool="rubber">Rubber</button>
+      <button type="button" class="rubout" data-pad="pad12">Clear all</button>
+    </div>
+    <div class="explain" id="ex12"><strong>-3 5/12.</strong> Brackets first. First bracket, sixths: 1 1/6 - 3 2/6. Wholes: 1 - 3 = -2. Numerators: 1 - 2 = -1. So -2 1/6. Second bracket: 2 1/4 - 1 = 1 1/4. Now -2 1/6 - 1 1/4, twelfths: -2 2/12 - 1 3/12. Wholes: -3. Numerators: -5. Answer -3 5/12.</div>
+  </div>
+  <div id="warn"></div>
+  <button type="button" id="submitBtn">Submit</button>
+</form>
+
+<div id="result">
+  <div id="score"></div>
+  <img id="resultImg" alt="Maya's quiz result">
+  <div id="shareBox">
+    <strong>Share your result with Daddy:</strong> Tap the button and pick Messages to send him the picture.
+    <button type="button" id="shareBtn">Share with Daddy</button>
+    <a id="downloadLink" href="#" download="maya-maths-quiz-17.png">Save the picture</a>
+    <div id="shareNote"></div>
+  </div>
+  <div id="shareBox">
+    <strong>Share your working with Daddy:</strong> Tap the button to send him the four pictures of your working, so he can see how you did each sum.
+    <button type="button" id="shareWorkingBtn">Share your working</button>
+    <a id="downloadWork1" href="#" download="maya-maths-quiz-17-working-1.png" style="display:none;text-align:center;padding:12px;font-size:16px;font-weight:bold;color:#2196f3;">Save working picture 1 (questions 1 to 3)</a>
+    <a id="downloadWork2" href="#" download="maya-maths-quiz-17-working-2.png" style="display:none;text-align:center;padding:12px;font-size:16px;font-weight:bold;color:#2196f3;">Save working picture 2 (questions 4 to 6)</a>
+    <a id="downloadWork3" href="#" download="maya-maths-quiz-17-working-3.png" style="display:none;text-align:center;padding:12px;font-size:16px;font-weight:bold;color:#2196f3;">Save working picture 3 (questions 7 to 9)</a>
+    <a id="downloadWork4" href="#" download="maya-maths-quiz-17-working-4.png" style="display:none;text-align:center;padding:12px;font-size:16px;font-weight:bold;color:#2196f3;">Save working picture 4 (questions 10 to 12)</a>
+    <div id="shareWorkNote"></div>
+    <div id="workSaveNote" style="font-size:15px;color:#555;margin-top:6px;"></div>
+  </div>
+  <div id="shareBox">
+    <strong>Share your answers with Daddy:</strong> Tap the button to send him a list of all your answers, so he can see every sum and help you with the ones to practise.
+    <button type="button" id="shareAnswersBtn">Share your answers</button>
+    <a id="downloadAnswers" href="#" download="maya-maths-quiz-17-answers.txt" style="display:none;text-align:center;padding:12px;font-size:16px;font-weight:bold;color:#2196f3;">Save the answers list</a>
+    <div id="shareAnswersNote"></div>
+    <div id="answersList" style="text-align:left;font-size:16px;line-height:1.6;margin-top:10px;"></div>
+  </div>
+</div>
+
+<p class="footer">Made for Maya. Good luck!</p>
+
+<script>
+var ANSWERS = {"q1": "-2 11/12", "q2": "-2 31/36", "q3": "-3 2/3", "q4": "-6 7/24", "q5": "2 7/12", "q6": "-4 1/15", "q7": "-2 7/24", "q8": "1 5/12", "q9": "1/3", "q10": "-1/12", "q11": "1/4", "q12": "-3 5/12"};
+var TYPE_QS = {"q1": true, "q2": true, "q3": true, "q4": true, "q5": true, "q6": true, "q7": true, "q8": true, "q9": true, "q10": true, "q11": true, "q12": true};
+var KEY = "maya-maths-quiz-17";
+var submitted = false;
+try { submitted = localStorage.getItem(KEY) === "done"; } catch (e) {}
+var resultBlob = null;
+var STEMS = {"q1": "−4 1/6 + 1 1/4", "q2": "3 5/9 − 6 5/12", "q3": "−7 1/2 + 3 5/6", "q4": "−2 5/12 − 3 7/8", "q5": "5 1/3 − 2 3/4", "q6": "−6 2/5 + 2 1/3", "q7": "1 7/8 − 4 1/6", "q8": "−3 3/4 + 5 1/6", "q9": "1/6 − (1/3 − 1/2)", "q10": "(2/3 − 1 1/4) + 1/2", "q11": "−1 1/4 − (1/2 − 2)", "q12": "(1 1/6 − 3 1/3) − (2 1/4 − 1)"};
+var padDrawn = {};
+var padsLocked = false;
+var answerTimes = {};
+
+function harrySay(msg) {
+  document.getElementById("harryMsg").innerHTML = "<strong>Harry:</strong> " + msg;
+}
+
+function speak(text) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB"; u.rate = 0.8;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+document.querySelectorAll(".speak").forEach(function (b) {
+  b.addEventListener("click", function () { speak(b.getAttribute("data-say")); });
+});
+
+var PAIRS = [["5 2/12", "4 14/12"], ["3 3/15", "2 18/15"], ["6 4/24", "5 28/24"], ["2 1/6", "1 7/6"]];
+var matchState = { first: null, lock: false, done: 0 };
+(function buildMatch() {
+  var cards = [];
+  PAIRS.forEach(function (p, i) {
+    cards.push({ pair: i, text: p[0] });
+    cards.push({ pair: i, text: p[1] });
+  });
+  for (var i = cards.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+  }
+  var grid = document.getElementById("matchGrid");
+  cards.forEach(function (c) {
+    var d = document.createElement("div");
+    d.className = "card";
+    d.textContent = c.text;
+    d.addEventListener("click", function () { pickCard(d, c.pair); });
+    grid.appendChild(d);
+  });
+})();
+function pickCard(el, pair) {
+  if (matchState.lock || el.classList.contains("matched") || el.classList.contains("picked")) return;
+  el.classList.add("picked");
+  if (matchState.first === null) { matchState.first = { el: el, pair: pair }; return; }
+  var f = matchState.first; matchState.first = null;
+  if (f.pair === pair) {
+    f.el.classList.remove("picked"); f.el.classList.add("matched");
+    el.classList.remove("picked"); el.classList.add("matched");
+    matchState.done++;
+    harrySay("Brilliant! That is a match!");
+    if (matchState.done === 8) {
+      harrySay("Brilliant! You matched them all! Now for the quiz!");
+      document.getElementById("matchDone").style.display = "block";
+    }
+  } else {
+    matchState.lock = true;
+    harrySay("Not quite, try again!");
+    setTimeout(function () {
+      f.el.classList.remove("picked"); el.classList.remove("picked");
+      matchState.lock = false;
+    }, 700);
+  }
+}
+
+var TOTAL = 900;
+var timeLeft = TOTAL, timerId = null, startTime = null, timerRunning = false;
+function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+function fmtElapsed(sec) { var m = Math.floor(sec / 60), s = sec % 60; return m + " min " + s + " s"; }
+function tick() {
+  timeLeft--;
+  document.getElementById("timerText").textContent = "⏱ " + fmt(timeLeft) + " left";
+  document.getElementById("timerFill").style.width = (timeLeft / TOTAL * 100) + "%";
+  if (timeLeft <= 60) document.getElementById("timerText").style.color = "#D32F2F";
+  if (timeLeft <= 0) { clearInterval(timerId); timerRunning = false; doSubmit(true); }
+}
+document.getElementById("startBtn").addEventListener("click", function () {
+  document.getElementById("startBox").style.display = "none";
+  document.getElementById("quizForm").style.display = "block";
+  document.getElementById("timerWrap").style.display = "block";
+  startTime = Date.now();
+  timerRunning = true;
+  timerId = setInterval(tick, 1000);
+  harrySay("Go, Maya! You have 15 minutes!");
+  document.getElementById("quizForm").scrollIntoView();
+});
+
+function parseMixed(v) {
+  if (v === null || v === undefined) return null;
+  var s = String(v).trim().replace(/\u2212/g, "-").replace(/\s+/g, " ");
+  if (s === "") return null;
+  var sign = 1;
+  if (s.charAt(0) === "-" || s.charAt(0) === "+") {
+    sign = s.charAt(0) === "-" ? -1 : 1;
+    s = s.slice(1).trim();
+  }
+  var m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+  if (m) {
+    var d1 = parseInt(m[3], 10);
+    if (d1 === 0) return null;
+    return { n: sign * (parseInt(m[1], 10) * d1 + parseInt(m[2], 10)), d: d1 };
+  }
+  m = s.match(/^(\d+)\/(\d+)$/);
+  if (m) {
+    var d2 = parseInt(m[2], 10);
+    if (d2 === 0) return null;
+    return { n: sign * parseInt(m[1], 10), d: d2 };
+  }
+  m = s.match(/^\d+$/);
+  if (m) return { n: sign * parseInt(s, 10), d: 1 };
+  return null;
+}
+function sameAnswer(given, expected) {
+  var a = parseMixed(given), b = parseMixed(expected);
+  if (!a || !b) return false;
+  return a.n * b.d === b.n * a.d;
+}
+
+function isTypeQ(j) { return !!TYPE_QS["q" + j]; }
+function getAnswer(j) {
+  return document.querySelector('input[name="q' + j + '"]').value;
+}
+function isAnswered(j) {
+  var a = getAnswer(j);
+  return a !== null && String(a).trim() !== "";
+}
+function answeredCount() {
+  var n = 0;
+  for (var i = 1; i <= 12; i++) if (isAnswered(i)) n++;
+  return n;
+}
+function updateProgress() {
+  var n = answeredCount();
+  document.getElementById("progressFill").style.width = (n / 12 * 100) + "%";
+  document.getElementById("progressText").textContent = "Answered " + n + " of 12";
+}
+var HARRY_CHEER = [
+  "Great thinking, Maya! You've got this!",
+  "Brilliant! Keep going, Maya!",
+  "Nice one, Maya! Harry is cheering for you!"
+];
+var cheerIdx = 0;
+document.querySelectorAll('input[type="text"]').forEach(function (t) {
+  t.addEventListener("input", function () {
+    if (t.value.trim() !== "" && !answerTimes[t.name]) answerTimes[t.name] = Date.now();
+    
+    updateProgress();
+    if (t.value.trim() !== "") {
+      harrySay(HARRY_CHEER[cheerIdx % HARRY_CHEER.length]);
+      cheerIdx++;
+    }
+  });
+});
+
+// ---- working pads: draw with pen or finger ----
+document.querySelectorAll(".workpad").forEach(function (cv) {
+  var ctx = cv.getContext("2d");
+  ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#222222";
+  var drawing = false, last = null, tool = "pen";
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+  }
+  function touchPos(t) {
+    var r = cv.getBoundingClientRect();
+    return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+  }
+  function applyTool() {
+    if (tool === "rubber") {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineWidth = 40;
+    } else {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = "#222222";
+      ctx.fillStyle = "#222222";
+      ctx.lineWidth = 4;
+    }
+  }
+  function startAt(p) {
+    drawing = true; last = p;
+    applyTool();
+    ctx.beginPath(); ctx.arc(p.x, p.y, tool === "rubber" ? 20 : 3, 0, Math.PI * 2); ctx.fill();
+    padDrawn[cv.id] = true;
+  }
+  function moveTo(p) {
+    applyTool();
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p;
+    padDrawn[cv.id] = true;
+  }
+  function endDraw() { drawing = false; }
+  // Pointer events: mouse and pen.
+  cv.addEventListener("pointerdown", function (e) {
+    if (padsLocked) return;
+    e.preventDefault();
+    startAt(pos(e));
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  cv.addEventListener("pointermove", function (e) {
+    if (padsLocked) return;
+    // Recover if the pointerdown was missed: draw whenever the button is held.
+    if (!drawing) {
+      if (e.buttons & 1) startAt(pos(e));
+      return;
+    }
+    e.preventDefault();
+    moveTo(pos(e));
+  });
+  cv.addEventListener("pointerup", endDraw);
+  cv.addEventListener("pointercancel", endDraw);
+  // Mouse events: a second, independent path for desktop dragging.
+  cv.addEventListener("mousedown", function (e) {
+    if (padsLocked) return;
+    e.preventDefault();
+    startAt(pos(e));
+  });
+  cv.addEventListener("mousemove", function (e) {
+    if (padsLocked) return;
+    if (!drawing) {
+      if (e.buttons & 1) startAt(pos(e));
+      return;
+    }
+    moveTo(pos(e));
+  });
+  cv.addEventListener("mouseup", endDraw);
+  cv.addEventListener("mouseleave", endDraw);
+  // Touch events: the reliable path on iPad, where pointer events alone
+  // can swallow the first touch until a text field has been used.
+  cv.addEventListener("touchstart", function (e) {
+    if (padsLocked) return;
+    e.preventDefault();
+    startAt(touchPos(e.touches[0]));
+  }, { passive: false });
+  cv.addEventListener("touchmove", function (e) {
+    e.preventDefault();
+    if (!drawing) { startAt(touchPos(e.touches[0])); return; }
+    moveTo(touchPos(e.touches[0]));
+  }, { passive: false });
+  cv.addEventListener("touchend", endDraw);
+  cv.addEventListener("touchcancel", endDraw);
+  // Pen / rubber switch for this box.
+  document.querySelectorAll('.padtool[data-pad="' + cv.id + '"]').forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (padsLocked) return;
+      tool = btn.getAttribute("data-tool");
+      document.querySelectorAll('.padtool[data-pad="' + cv.id + '"]').forEach(function (b) {
+        b.classList.toggle("on", b === btn);
+      });
+    });
+  });
+});
+document.querySelectorAll(".rubout").forEach(function (b) {
+  b.addEventListener("click", function () {
+    if (padsLocked) return;
+    var cv = document.getElementById(b.getAttribute("data-pad"));
+    cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
+    padDrawn[cv.id] = false;
+  });
+});
+
+// ---- working sheets: four pictures, questions 1-3, 4-6, 7-9 and 10-12 ----
+var workingBlobs = [null, null, null, null];
+var SHEET_RANGES = [[0, 3], [3, 6], [6, 9], [9, 12]];
+var answersText = "";
+function makeWorkingSheet(from, to, done) {
+  var c = document.createElement("canvas");
+  c.width = 1080; c.height = 170 + (to - from) * 400;
+  var x = c.getContext("2d");
+  x.fillStyle = "#FFF8E1"; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = "#4CAF50"; x.fillRect(0, 0, 1080, 120);
+  x.fillStyle = "#ffffff"; x.textAlign = "center";
+  x.font = "bold 48px -apple-system, Arial, sans-serif";
+  x.fillText("Maya's working - Maths Quiz 17", 540, 78);
+  x.textAlign = "left";
+  var y = 150;
+  for (var i = from; i < to; i++) {
+    var n = i + 1;
+    x.fillStyle = "#222222";
+    x.font = "bold 34px -apple-system, Arial, sans-serif";
+    x.fillText("Q" + n + ": " + STEMS["q" + n] + " = " + ANSWERS["q" + n], 40, y);
+    var said = getAnswer(n);
+    x.font = "28px -apple-system, Arial, sans-serif";
+    x.fillStyle = "#555555";
+    x.fillText("You said: " + (said === null || String(said).trim() === "" ? "(no answer)" : String(said)), 40, y + 40);
+    y += 60;
+    x.strokeStyle = "#90CAF9"; x.lineWidth = 2;
+    x.strokeRect(40, y, 1000, 300);
+    if (padDrawn["pad" + n]) {
+      x.drawImage(document.getElementById("pad" + n), 40, y, 1000, 300);
+    } else {
+      x.fillStyle = "#999999";
+      x.font = "28px -apple-system, Arial, sans-serif";
+      x.fillText("No working written", 60, y + 150);
+    }
+    y += 340;
+  }
+  c.toBlob(function (b) { done(b); }, "image/png");
+}
+function showWorkDownloads() {
+  var l1 = document.getElementById("downloadWork1");
+  var l2 = document.getElementById("downloadWork2");
+  var l3 = document.getElementById("downloadWork3");
+  var l4 = document.getElementById("downloadWork4");
+  l1.href = URL.createObjectURL(workingBlobs[0]);
+  l2.href = URL.createObjectURL(workingBlobs[1]);
+  l3.href = URL.createObjectURL(workingBlobs[2]);
+  l4.href = URL.createObjectURL(workingBlobs[3]);
+  l1.style.display = "block"; l2.style.display = "block";
+  l3.style.display = "block"; l4.style.display = "block";
+}
+document.getElementById("shareWorkingBtn").addEventListener("click", function () {
+  var note = document.getElementById("shareWorkNote");
+  note.textContent = "Making your working pictures...";
+  var count = 0;
+  [0, 1, 2, 3].forEach(function (sIdx) {
+    makeWorkingSheet(SHEET_RANGES[sIdx][0], SHEET_RANGES[sIdx][1], function (b) {
+      workingBlobs[sIdx] = b;
+      count++;
+      if (count === 4) {
+        var files = [
+          new File([workingBlobs[0]], "maya-maths-quiz-17-working-1.png", { type: "image/png" }),
+          new File([workingBlobs[1]], "maya-maths-quiz-17-working-2.png", { type: "image/png" }),
+          new File([workingBlobs[2]], "maya-maths-quiz-17-working-3.png", { type: "image/png" }),
+          new File([workingBlobs[3]], "maya-maths-quiz-17-working-4.png", { type: "image/png" })
+        ];
+        if (navigator.canShare && navigator.canShare({ files: files })) {
+          navigator.share({ files: files }).catch(function (e) {
+            showWorkDownloads();
+            note.textContent = "Sharing did not open. Tap Save below instead.";
+          });
+        } else {
+          showWorkDownloads();
+          note.textContent = "Sharing pictures is not available here. Tap Save below, then send them from Photos.";
+        }
+      }
+    });
+  });
+});
+document.getElementById("shareAnswersBtn").addEventListener("click", function () {
+  var note = document.getElementById("shareAnswersNote");
+  if (!answersText) {
+    note.textContent = "The answers list is still being made, tap again in a second.";
+    return;
+  }
+  var file = new File([answersText], "maya-maths-quiz-17-answers.txt", { type: "text/plain" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file] }).catch(function (e) {
+      showAnswersDownload();
+      note.textContent = "Sharing did not open. Tap Save the answers list instead.";
+    });
+  } else {
+    showAnswersDownload();
+    note.textContent = "Sharing is not available here. Tap Save the answers list, then send it from Files.";
+  }
+});
+function showAnswersDownload() {
+  var l = document.getElementById("downloadAnswers");
+  l.href = URL.createObjectURL(new Blob([answersText], { type: "text/plain" }));
+  l.style.display = "block";
+}
+
+
+function lockForm() {
+  document.querySelectorAll('input[type="text"]').forEach(function (t) { t.disabled = true; });
+  document.getElementById("submitBtn").disabled = true;
+  padsLocked = true;
+  document.querySelectorAll(".rubout").forEach(function (b) { b.disabled = true; });
+  document.querySelectorAll(".padtool").forEach(function (b) { b.disabled = true; });
+}
+
+function confetti(x) {
+  var cols = ["#FF6B9D", "#FFD93D", "#6BCBFF", "#B388FF", "#FF8A65", "#81C784"];
+  var seed = 12345;
+  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  for (var i = 0; i < 44; i++) {
+    var left = rnd() < 0.5;
+    var cx = left ? 30 + rnd() * 150 : 900 + rnd() * 150;
+    var cy = 320 + rnd() * 680;
+    var r = 6 + rnd() * 8;
+    x.fillStyle = cols[i % cols.length];
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+  }
+}
+
+function makeResultImage(score, fb, timeText, done) {
+  var c = document.createElement("canvas");
+  c.width = 1080; c.height = 1080;
+  var x = c.getContext("2d");
+  x.fillStyle = "#FFF8E1"; x.fillRect(0, 0, 1080, 1080);
+  confetti(x);
+  x.fillStyle = "#4CAF50"; x.fillRect(0, 0, 1080, 280);
+  x.fillStyle = "#ffffff"; x.textAlign = "center";
+  x.font = "bold 64px -apple-system, Arial, sans-serif";
+  x.fillText("Maya's Maths Quiz 17", 540, 100);
+  x.font = "44px -apple-system, Arial, sans-serif";
+  x.fillText("Positive and negative mixed numbers, 15 minutes", 540, 160);
+  x.font = "bold 44px -apple-system, Arial, sans-serif";
+  x.fillText("Well done, Maya!", 540, 225);
+  x.fillStyle = "#222222";
+  x.font = "bold 170px -apple-system, Arial, sans-serif";
+  x.fillText(score + " / 12", 540, 455);
+  x.fillStyle = "#4CAF50";
+  x.font = "bold 56px -apple-system, Arial, sans-serif";
+  x.fillText(score === 12 ? "All correct!" : score >= 10 ? "Nearly perfect!" : score >= 8 ? "Good effort!" : "Keep going, Maya!", 540, 585);
+  var stars = "";
+  for (var s = 0; s < 12; s++) stars += (s < score) ? "★" : "☆";
+  x.fillStyle = "#F9A825";
+  x.font = "44px -apple-system, Arial, sans-serif";
+  x.fillText(stars, 540, 680);
+  x.fillStyle = "#222222";
+  x.font = "bold 40px -apple-system, Arial, sans-serif";
+  x.fillText("Feedback for Daddy:", 540, 750);
+  for (var i = 0; i < fb.length; i++) {
+    var size = 36;
+    x.font = size + "px -apple-system, Arial, sans-serif";
+    x.fillStyle = "#555555";
+    while (x.measureText(fb[i]).width > 980 && size > 24) {
+      size -= 2;
+      x.font = size + "px -apple-system, Arial, sans-serif";
+    }
+    x.fillText(fb[i], 540, 795 + i * 42);
+  }
+  x.fillStyle = "#555555";
+  x.font = "40px -apple-system, Arial, sans-serif";
+  x.fillText(timeText, 540, 935);
+  var d = new Date();
+  var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  x.fillStyle = "#888888";
+  x.font = "40px -apple-system, Arial, sans-serif";
+  x.fillText(d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear(), 540, 985);
+  x.fillText("Made for Maya", 540, 1030);
+  c.toBlob(function (b) { done(b); }, "image/png");
+}
+
+function doSubmit(auto) {
+  if (timerRunning) { clearInterval(timerId); timerRunning = false; }
+  var missing = [];
+  for (var i = 1; i <= 12; i++) if (!isAnswered(i)) missing.push(i);
+  var warn = document.getElementById("warn");
+  if (missing.length > 0 && !auto) {
+    warn.style.display = "block";
+    warn.textContent = "You still need to answer question" + (missing.length > 1 ? "s " : " ") + missing.join(", ") + ". Tap Submit again when they are all answered.";
+    return;
+  }
+  warn.style.display = "none";
+  var score = 0, wrongDetails = [];
+  for (var j = 1; j <= 12; j++) {
+    var picked = getAnswer(j);
+    var ex = document.getElementById("ex" + j);
+    ex.style.display = "block";
+    var ok = sameAnswer(picked, ANSWERS["q" + j]);
+    if (ok) {
+      score++;
+    } else {
+      wrongDetails.push({ q: j, picked: (picked === null || String(picked).trim() === "") ? "(no answer)" : String(picked), correct: ANSWERS["q" + j] });
+      ex.classList.add("wrong");
+    }
+  }
+  var slowestQ = null, slowestSecs = 0;
+  if (startTime) {
+    var prev = startTime;
+    for (var k = 1; k <= 12; k++) {
+      var t = answerTimes["q" + k];
+      if (!t) continue;
+      var gap = Math.round((t - prev) / 1000);
+      if (gap > slowestSecs) { slowestSecs = gap; slowestQ = k; }
+      prev = t;
+    }
+  }
+  var fb = [];
+  if (wrongDetails.length === 0) {
+    fb.push("No questions missed!");
+  } else {
+    wrongDetails.slice(0, 2).forEach(function (w) {
+      fb.push("Q" + w.q + ": you said " + w.picked + ", answer is " + w.correct);
+    });
+    if (wrongDetails.length > 2) fb.push("and " + (wrongDetails.length - 2) + " more missed");
+  }
+  if (timeLeft > 450) fb.push("Very fast: " + fmt(timeLeft) + " left. Next quiz harder!");
+  if (slowestQ && slowestSecs >= 10) fb.push("Slowest: Q" + slowestQ + " (" + slowestSecs + " s)");
+  fb = fb.slice(0, 3);
+  var elapsed = startTime ? Math.round((Date.now() - startTime) / 1000) : TOTAL;
+  var timeText = auto ? "Time ran out! Finished in 15 min 0 s" : "Finished in " + fmtElapsed(elapsed);
+  document.getElementById("score").textContent = "You scored " + score + " out of 12! " + (auto ? "Time ran out!" : "Finished in " + fmtElapsed(elapsed) + ".");
+  var harryEnd = score === 12 ? "Brilliant, Maya! Full marks, twelve out of twelve!"
+    : score >= 10 ? "Well done, Maya! Great work under pressure!"
+    : score >= 8 ? "Good effort, Maya! You are learning fast!"
+    : "Don't worry, Maya. Every wizard has tough days. Try again!";
+  var blankPads = 0;
+  for (var p = 1; p <= 12; p++) if (!padDrawn["pad" + p]) blankPads++;
+  if (blankPads >= 4) harryEnd += " Next time, write your working in the boxes, so Daddy can see how you did each sum!";
+  harrySay(harryEnd);
+  // Full answers record, for Daddy's follow-up teaching.
+  var answersLines = [];
+  answersLines.push("Maya's Maths Quiz 17 - all answers");
+  answersLines.push("Date: " + new Date().toLocaleDateString("en-IE"));
+  answersLines.push("Score: " + score + " out of 12. " + timeText);
+  answersLines.push("");
+  for (var a = 1; a <= 12; a++) {
+    var ans = getAnswer(a);
+    var ansText = (ans === null || String(ans).trim() === "") ? "(no answer)" : String(ans);
+    var ok2 = sameAnswer(ans, ANSWERS["q" + a]);
+    var at = answerTimes["q" + a];
+    var when = (at && startTime) ? "answered at " + fmtElapsed(Math.round((at - startTime) / 1000)) : "no time recorded";
+    answersLines.push("Q" + a + ": " + STEMS["q" + a] + " = " + ANSWERS["q" + a] + ". You said: " + ansText + ". " + (ok2 ? "Correct." : "Wrong.") + " (" + when + ")");
+  }
+  answersText = answersLines.join("\n");
+  // Auto-save her answers to Daddy's record (fire-and-forget, never blocks the quiz).
+  var submitStamp = new Date().toISOString().replace(/[:.]/g, "-");
+  try {
+    var payload = { quiz: "maths17", stamp: submitStamp, date: new Date().toISOString(), score: score, time: timeText, answers: [] };
+    for (var a = 1; a <= 12; a++) {
+      var ans = getAnswer(a);
+      payload.answers.push({
+        q: a,
+        sum: STEMS["q" + a],
+        correct: ANSWERS["q" + a],
+        said: (ans === null || String(ans).trim() === "") ? "" : String(ans),
+        working: !!padDrawn["pad" + a]
+      });
+    }
+    var answersBody = JSON.stringify(payload);
+    function postAnswers(attempt) {
+      fetch("https://maya-quiz-answers-roj-messaging-hub.vercel.app/api/save-answers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: answersBody
+      }).then(function (res) {
+        if (!res.ok && attempt === 1) setTimeout(function () { postAnswers(2); }, 2000);
+      }).catch(function () {
+        if (attempt === 1) setTimeout(function () { postAnswers(2); }, 2000);
+      });
+    }
+    postAnswers(1);
+  } catch (e) {}
+  // Auto-save her working pictures too (fire-and-forget, never blocks the quiz).
+  // One picture at a time, one retry each, and a status line that says what happened.
+  try {
+    var workNote = document.getElementById("workSaveNote");
+    var workResults = {};
+    function workStatus() {
+      if (!workNote) return;
+      var done = 0, saved = 0, reasons = [];
+      ["working-1", "working-2", "working-3", "working-4"].forEach(function (nm) {
+        if (workResults[nm]) {
+          done++;
+          if (workResults[nm] === "saved") saved++;
+          else reasons.push(nm + ": " + workResults[nm]);
+        }
+      });
+      if (done < 4) return;
+      workNote.textContent = saved === 4 ? "Working pictures saved."
+        : saved > 0 ? saved + " of 4 working pictures saved (" + reasons.join(", ") + "). Tap Share your working below to send the others."
+        : "Working pictures did not save (" + reasons.join(", ") + "). Tap Share your working below to send them.";
+    }
+    function postSheet(sIdx, attempt, done) {
+      var nm = "working-" + (sIdx + 1);
+      var fail = function (reason) {
+        if (attempt === 1) {
+          setTimeout(function () { postSheet(sIdx, 2, done); }, 2000);
+        } else {
+          workResults[nm] = reason;
+          workStatus();
+          done();
+        }
+      };
+      var ok = function () {
+        workResults[nm] = "saved";
+        workStatus();
+        done();
+      };
+      try {
+        makeWorkingSheet(SHEET_RANGES[sIdx][0], SHEET_RANGES[sIdx][1], function (b) {
+          if (!b) { fail("no picture made"); return; }
+          var r = new FileReader();
+          r.onload = function () {
+            var data = String(r.result).split(",")[1];
+            if (!data) { fail("no picture data"); return; }
+            fetch("https://maya-quiz-answers-roj-messaging-hub.vercel.app/api/save-answers", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ quiz: "maths17", stamp: submitStamp, working: [{ name: nm, data: data }] })
+            }).then(function (res) {
+              if (res.ok) ok();
+              else fail("server " + res.status);
+            }).catch(function () { fail("no connection"); });
+          };
+          r.onerror = function () { fail("could not read picture"); };
+          r.readAsDataURL(b);
+        });
+      } catch (err) {
+        fail("error: " + (err && err.message ? err.message : "unknown"));
+      }
+    }
+    // One picture at a time, so the four sends never race each other.
+    postSheet(0, 1, function () { postSheet(1, 1, function () { postSheet(2, 1, function () { postSheet(3, 1, function () {}); }); }); });
+  } catch (e) {}
+  document.getElementById("answersList").innerHTML = answersLines.slice(4).map(function (l) {
+    return l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "<br>";
+  }).join("");
+  document.getElementById("result").style.display = "block";
+  lockForm();
+  try { localStorage.setItem(KEY, "done"); } catch (e) {}
+  makeResultImage(score, fb, timeText, function (blob) {
+    resultBlob = blob;
+    var url = URL.createObjectURL(blob);
+    var img = document.getElementById("resultImg");
+    img.src = url; img.style.display = "block";
+    document.getElementById("downloadLink").href = url;
+  });
+  document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+}
+
+document.getElementById("submitBtn").addEventListener("click", function () { doSubmit(false); });
+
+document.getElementById("shareBtn").addEventListener("click", function () {
+  var note = document.getElementById("shareNote");
+  if (!resultBlob) {
+    note.textContent = "The picture is still being made, tap again in a second.";
+    return;
+  }
+  var file = new File([resultBlob], "maya-maths-quiz-17.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file] }).catch(function (e) {
+      document.getElementById("downloadLink").style.display = "block";
+      note.textContent = "Sharing did not open. Tap Save the picture instead.";
+    });
+  } else {
+    document.getElementById("downloadLink").style.display = "block";
+    note.textContent = "Sharing pictures is not available here. Tap Save the picture, then send it from Photos.";
+  }
+});
+
+updateProgress();
+if (submitted) {
+  lockForm();
+  document.getElementById("submitBtn").textContent = "Already submitted on this iPad";
+}
+
+</script>
+</body>
+</html>
