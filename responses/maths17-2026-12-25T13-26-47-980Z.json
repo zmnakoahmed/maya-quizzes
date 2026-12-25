@@ -1,0 +1,92 @@
+{
+  "quiz": "maths17",
+  "date": "2026-12-25T13:26:47.980Z",
+  "score": 12,
+  "time": "Finished in 0 min 20 s",
+  "answers": [
+    {
+      "q": 1,
+      "sum": "−4 1/6 + 1 1/4",
+      "correct": "-2 11/12",
+      "said": "-2 11/12",
+      "working": false
+    },
+    {
+      "q": 2,
+      "sum": "3 5/9 − 6 5/12",
+      "correct": "-2 31/36",
+      "said": "-2 31/36",
+      "working": false
+    },
+    {
+      "q": 3,
+      "sum": "−7 1/2 + 3 5/6",
+      "correct": "-3 2/3",
+      "said": "-3 2/3",
+      "working": false
+    },
+    {
+      "q": 4,
+      "sum": "−2 5/12 − 3 7/8",
+      "correct": "-6 7/24",
+      "said": "-6 7/24",
+      "working": false
+    },
+    {
+      "q": 5,
+      "sum": "5 1/3 − 2 3/4",
+      "correct": "2 7/12",
+      "said": "2 7/12",
+      "working": false
+    },
+    {
+      "q": 6,
+      "sum": "−6 2/5 + 2 1/3",
+      "correct": "-4 1/15",
+      "said": "-4 1/15",
+      "working": false
+    },
+    {
+      "q": 7,
+      "sum": "1 7/8 − 4 1/6",
+      "correct": "-2 7/24",
+      "said": "-2 7/24",
+      "working": false
+    },
+    {
+      "q": 8,
+      "sum": "−3 3/4 + 5 1/6",
+      "correct": "1 5/12",
+      "said": "1 5/12",
+      "working": false
+    },
+    {
+      "q": 9,
+      "sum": "1/6 − (1/3 − 1/2)",
+      "correct": "1/3",
+      "said": "1/3",
+      "working": false
+    },
+    {
+      "q": 10,
+      "sum": "(2/3 − 1 1/4) + 1/2",
+      "correct": "-1/12",
+      "said": "-1/12",
+      "working": false
+    },
+    {
+      "q": 11,
+      "sum": "−1 1/4 − (1/2 − 2)",
+      "correct": "1/4",
+      "said": "1/4",
+      "working": false
+    },
+    {
+      "q": 12,
+      "sum": "(1 1/6 − 3 1/3) − (2 1/4 − 1)",
+      "correct": "-3 5/12",
+      "said": "-3 5/12",
+      "working": false
+    }
+  ]
+}
